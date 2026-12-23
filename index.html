@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="dark">
+<html lang="en" dir="ltr" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NexusOps AI · پلتفرم دستیار هوشمند سازمانی و عامل خودمختار RAG</title>
-<meta name="description" content="دستیار هوشمند سازمانی با جست‌وجوی ترکیبی در اسناد، ارجاع دقیق به صفحه، تبدیل زبان طبیعی به SQL امن، محافظ تزریق پرامپت و پوشاندن اطلاعات شخصی. نسخهٔ نمایشی تعاملی، فارسی و انگلیسی.">
+<title>NexusOps AI · Enterprise Copilot &amp; Autonomous RAG Agent</title>
+<meta name="description" content="Enterprise copilot demo: hybrid document search with exact page citations, safe SQL from plain language, prompt injection guardrails, and personal data masking. In English and Persian.">
 <meta name="author" content="NexusOps AI">
 <meta name="theme-color" content="#020617">
 <meta name="color-scheme" content="dark">
@@ -16,14 +16,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NexusOps AI">
 <meta property="og:site_name" content="NexusOps AI">
-<meta property="og:title" content="NexusOps AI · پلتفرم دستیار هوشمند سازمانی و عامل خودمختار RAG">
-<meta property="og:description" content="جست‌وجوی ترکیبی در اسناد با ارجاع دقیق، SQL امن از زبان طبیعی، محافظ تزریق پرامپت و حافظهٔ معنایی؛ همه زنده در مرورگر.">
-<meta property="og:locale" content="fa_IR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="NexusOps AI · Enterprise Copilot &amp; Autonomous RAG Agent">
+<meta property="og:description" content="Hybrid document search with exact citations, safe SQL from plain language, prompt injection guardrails, and a semantic cache, live in the browser.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://adelehshafi.github.io/nexusops-ai-demo/preview.png">
 <meta name="twitter:title" content="NexusOps AI · Enterprise Copilot &amp; Autonomous RAG Agent">
-<meta name="twitter:description" content="Hybrid document search with exact citations, safe SQL from plain language, prompt-injection guardrails and a semantic cache, live in the browser.">
+<meta name="twitter:description" content="Hybrid document search with exact citations, safe SQL from plain language, prompt injection guardrails, and a semantic cache, live in the browser.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 22V10l14 12V10' fill='none' stroke='url(%23g)' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='10' r='3'/%3E%3Ccircle cx='9' cy='22' r='3'/%3E%3Ccircle cx='23' cy='10' r='3'/%3E%3Ccircle cx='23' cy='22' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,7 +315,7 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8-8M16 7.5l2.5 2.5"/></symbol>
 </svg>
 
-<a class="skip" href="#main" data-i18n="skip">رفتن به محتوای اصلی</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 
 <header class="topbar">
   <div class="wrap flex items-center gap-x-4 gap-y-2 flex-wrap py-2.5">
@@ -326,15 +326,15 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
       </h1>
     </div>
     <div class="engine hidden lg:flex items-center gap-2.5 text-[12px] text-slate-300 inset px-3 py-1.5 mx-auto" role="status">
-      <span class="flex items-center gap-2"><i class="live"></i><span data-i18n="engRag">موتور Hybrid RAG: آنلاین</span></span>
+      <span class="flex items-center gap-2"><i class="live"></i><span data-i18n="engRag">Hybrid RAG Engine: Online</span></span>
       <span id="vecLat" class="num"></span>
-      <span data-i18n="engGuard">محافظ‌های LLM: فعال</span>
+      <span data-i18n="engGuard">LLM Guardrails: Active</span>
     </div>
     <div class="flex items-center gap-1.5 ms-auto lg:ms-0">
-      <button class="btn btn-ghost px-2.5" data-act="tour" data-title="tour" data-tour="tour"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span class="hidden xl:inline" data-i18n="tour">تور سریع</span></button>
-      <button class="btn btn-ghost px-2.5" data-act="openLog" data-title="audit" id="logBtn"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="hidden xl:inline" data-i18n="audit">گزارش ممیزی</span></button>
-      <button class="btn btn-ghost px-2.5" data-act="reset" data-title="reset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span class="hidden xl:inline" data-i18n="reset">بازنشانی دمو</span></button>
-      <button class="btn px-3" data-act="lang" data-title="langAria" id="langBtn"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="langBtn">English</span></button>
+      <button class="btn btn-ghost px-2.5" data-act="tour" data-title="tour" data-tour="tour"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span class="hidden xl:inline" data-i18n="tour">Quick tour</span></button>
+      <button class="btn btn-ghost px-2.5" data-act="openLog" data-title="audit" id="logBtn"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="hidden xl:inline" data-i18n="audit">Audit log</span></button>
+      <button class="btn btn-ghost px-2.5" data-act="reset" data-title="reset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span class="hidden xl:inline" data-i18n="reset">Reset demo</span></button>
+      <button class="btn px-3" data-act="lang" data-title="langAria" id="langBtn"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="langBtn" id="langName" lang="fa">فارسی</span></button>
     </div>
   </div>
 </header>
@@ -343,23 +343,23 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
   <section class="panel metrics" id="metrics" aria-live="off"></section>
 
   <div class="tabs mt-3 mb-4" role="tablist" style="border-bottom:1px solid var(--line)" id="tabs">
-    <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" data-act="tab" data-tab="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="tabChat">دستیار خودمختار</span></button>
-    <button class="tab" role="tab" id="tab-know" aria-controls="panel-know" data-act="tab" data-tab="know"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="tabKnow">اسناد و قطعه‌بندی برداری</span></button>
-    <button class="tab" role="tab" id="tab-sql" aria-controls="panel-sql" data-act="tab" data-tab="sql"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="tabSql">پایگاه داده و ابزارها</span></button>
+    <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" data-act="tab" data-tab="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="tabChat">Autonomous copilot</span></button>
+    <button class="tab" role="tab" id="tab-know" aria-controls="panel-know" data-act="tab" data-tab="know"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="tabKnow">Knowledge and chunking</span></button>
+    <button class="tab" role="tab" id="tab-sql" aria-controls="panel-sql" data-act="tab" data-tab="sql"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span data-i18n="tabSql">Database and tools</span></button>
   </div>
 
   <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <div class="panel chat lg:col-span-8">
         <div class="flex items-center gap-3 px-4 md:px-6 py-3" style="border-bottom:1px solid var(--line)">
-          <div class="min-w-0"><h2 class="font-semibold text-[15px] text-white" data-i18n="chatTitle">از داده و اسناد شرکت بپرسید</h2><p class="muted text-[12.5px]" data-i18n="chatSub">هر پاسخ مسیر اجرا، منبع و هزینهٔ خودش را نشان می‌دهد.</p></div>
+          <div class="min-w-0"><h2 class="font-semibold text-[15px] text-white" data-i18n="chatTitle">Ask your company’s data and documents</h2><p class="muted text-[12.5px]" data-i18n="chatSub">Every answer shows its execution path, sources, and cost.</p></div>
           <button class="mini ms-auto shrink-0" data-act="clearChat" data-title="clearChat"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
         </div>
         <div class="log" id="log" role="log" aria-live="polite" tabindex="0"></div>
         <div class="px-4 md:px-6 pb-4 pt-3" style="border-top:1px solid var(--line)" id="composerBox">
           <div id="chips" class="flex gap-2 mb-3 flex-wrap"></div>
           <form id="composer" class="flex items-end gap-2">
-            <label class="sr" for="ask" data-i18n="composerPh">پرسش خود را بنویسید…</label>
+            <label class="sr" for="ask" data-i18n="composerPh">Type your question…</label>
             <textarea id="ask" class="field" rows="1" maxlength="600" data-ph="composerPh" style="resize:none;min-height:44px;max-height:140px" dir="auto"></textarea>
             <button class="btn btn-main shrink-0" id="sendBtn" type="submit" style="min-height:44px"></button>
           </form>
@@ -377,7 +377,7 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
       </div>
       <div class="lg:col-span-8 grid grid-cols-1 gap-4 min-w-0">
         <div class="panel p-4 md:p-5" id="searchBox">
-          <label class="font-semibold text-[15px] text-white block mb-2" for="kq" data-i18n="searchL">جست‌وجوی معنایی زنده</label>
+          <label class="font-semibold text-[15px] text-white block mb-2" for="kq" data-i18n="searchL">Live semantic search</label>
           <div class="relative">
             <svg class="ic absolute top-3 start-3 text-slate-400 pointer-events-none" aria-hidden="true"><use href="#i-search"/></svg>
             <input id="kq" class="field" style="padding-inline:40px" data-ph="searchPh" maxlength="200" autocomplete="off" dir="auto">
@@ -396,11 +396,11 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
       <div class="panel p-4 md:p-5 lg:col-span-7 order-1 lg:order-2" id="genBox">
         <div class="flex flex-wrap items-center gap-3 mb-3">
-          <h2 class="font-semibold text-[15px] text-white" data-i18n="gen">تبدیل زبان طبیعی به SQL امن</h2>
+          <h2 class="font-semibold text-[15px] text-white" data-i18n="gen">Natural language to safe SQL</h2>
           <div class="seg ms-auto" id="modeSeg"></div>
         </div>
         <form id="sqlForm" class="grid gap-3">
-          <label class="sr" for="sqlIn" data-i18n="gen">تبدیل زبان طبیعی به SQL امن</label>
+          <label class="sr" for="sqlIn" data-i18n="gen">Natural language to safe SQL</label>
           <textarea id="sqlIn" class="field" rows="2" maxlength="1500" dir="auto"></textarea>
           <div class="flex flex-wrap items-start gap-2">
             <div id="sqlChips" class="flex flex-wrap gap-2 flex-1 min-w-[220px]"></div>
@@ -410,14 +410,14 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
         <div id="sqlOut" class="mt-4" aria-live="polite"></div>
       </div>
       <div class="panel p-4 md:p-5 lg:col-span-5 order-2 lg:order-1" id="schemaBox">
-        <h2 class="font-semibold text-[15px] text-white" data-i18n="schema">ساختار پایگاه داده</h2>
-        <p class="muted text-[12.5px] mb-4" data-i18n="schemaSub">روی نام هر جدول بزنید تا ۵ ردیف نخست آن را ببینید.</p>
+        <h2 class="font-semibold text-[15px] text-white" data-i18n="schema">Database schema</h2>
+        <p class="muted text-[12.5px] mb-4" data-i18n="schemaSub">Select a table name to see its first 5 rows.</p>
         <div class="schema" id="schema"></div>
       </div>
     </div>
   </section>
 
-  <footer class="muted text-[12.5px] mt-6 max-w-[90ch] lg:pe-72" data-i18n="foot">نسخهٔ نمایشی. شرکت‌ها، افراد و داده‌ها ساختگی‌اند. جست‌وجو، رتبه‌بندی، اعتبارسنجی SQL و پوشاندن اطلاعات واقعاً در همین مرورگر اجرا می‌شود؛ نام مدل‌ها، زمان‌های تأخیر و هزینه‌ها شبیه‌سازی است.</footer>
+  <footer class="muted text-[12.5px] mt-6 max-w-[90ch] lg:pe-72" data-i18n="foot">Demonstration. The companies, people, and data are fictional. Search, ranking, SQL validation, and masking really do run in this browser. Model names, latencies, and costs are simulated.</footer>
 </main>
 
 <button class="fab" data-act="openGuard" id="fab"><span class="mono ltr" aria-hidden="true">&gt;_</span><span class="long" data-i18n="fabLong">Enterprise Guardrails &amp; Audit Console</span><span class="brief" data-i18n="fabBrief">Guardrails</span></button>
@@ -428,7 +428,7 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
 
 <aside class="drawer drawer-wide" id="guardDrawer" role="dialog" aria-modal="true" aria-labelledby="guardTitle" tabindex="-1">
   <div class="flex items-center gap-3 px-4 md:px-6 py-3 flex-wrap" style="border-bottom:1px solid var(--line)">
-    <h2 id="guardTitle" class="font-semibold text-[16px] text-white" data-i18n="gTitle">کنسول محافظ‌ها و تأخیر</h2>
+    <h2 id="guardTitle" class="font-semibold text-[16px] text-white" data-i18n="gTitle">Guardrails and latency console</h2>
     <div class="seg" id="guardSeg" role="tablist"></div>
     <button class="btn btn-ghost btn-icon ms-auto" data-act="closeTop" data-title="close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
@@ -437,7 +437,7 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
 
 <section class="modal" id="logModal" role="dialog" aria-modal="true" aria-labelledby="logTitle" tabindex="-1">
   <div class="flex items-center gap-3 px-4 md:px-6 py-3" style="border-bottom:1px solid var(--line)">
-    <h2 id="logTitle" class="font-semibold text-[16px] text-white" data-i18n="logTitle">گزارش ممیزی و تحلیل</h2>
+    <h2 id="logTitle" class="font-semibold text-[16px] text-white" data-i18n="logTitle">Audit log and analytics</h2>
     <button class="btn btn-ghost btn-icon ms-auto" data-act="closeTop" data-title="close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="scroll flex-1 overflow-y-auto p-4 md:p-6" id="logBody"></div>
@@ -445,31 +445,31 @@ html[lang="en"] .paper .body { line-height: 1.9; text-align: start; }
 
 <section class="modal modal-sm" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle" tabindex="-1">
   <div class="flex items-center gap-3 px-5 py-3" style="border-bottom:1px solid var(--line)">
-    <h2 id="addTitle" class="font-semibold text-[16px] text-white" data-i18n="addTitle">افزودن سند به نمایه</h2>
+    <h2 id="addTitle" class="font-semibold text-[16px] text-white" data-i18n="addTitle">Add a document to the index</h2>
     <button class="btn btn-ghost btn-icon ms-auto" data-act="closeTop" data-title="close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <form id="addForm" class="p-5 grid gap-3 overflow-y-auto">
-    <label class="grid gap-1 text-[13px]"><span data-i18n="addName">نام سند</span><input id="addName" class="field" maxlength="60" data-ph="addNamePh" dir="auto"></label>
-    <label class="grid gap-1 text-[13px]"><span data-i18n="addText">متن سند</span><textarea id="addText" class="field" rows="8" data-ph="addTextPh" dir="auto"></textarea></label>
+    <label class="grid gap-1 text-[13px]"><span data-i18n="addName">Document name</span><input id="addName" class="field" maxlength="60" data-ph="addNamePh" dir="auto"></label>
+    <label class="grid gap-1 text-[13px]"><span data-i18n="addText">Document text</span><textarea id="addText" class="field" rows="8" data-ph="addTextPh" dir="auto"></textarea></label>
     <p id="addErr" class="text-[13px] text-rose-300" role="alert" hidden></p>
     <div class="flex flex-wrap items-center gap-2">
       <input type="file" id="addFile" accept=".txt,.md,text/plain,text/markdown" class="sr" tabindex="-1" aria-hidden="true">
-      <button type="button" class="btn" data-act="pickFile"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="addFile">انتخاب فایل txt یا md</span></button>
-      <button type="submit" class="btn btn-main ms-auto" data-i18n="addGo">قطعه‌بندی و نمایه‌سازی</button>
+      <button type="button" class="btn" data-act="pickFile"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="addFile">Choose a .txt or .md file</span></button>
+      <button type="submit" class="btn btn-main ms-auto" data-i18n="addGo">Chunk and index</button>
     </div>
-    <p class="muted text-[12.5px]" data-i18n="addPriv">متن فقط در همین مرورگر پردازش می‌شود و جایی ارسال نمی‌شود.</p>
+    <p class="muted text-[12.5px]" data-i18n="addPriv">The text is processed in this browser only and is never sent anywhere.</p>
   </form>
 </section>
 
 <div id="tourRoot"></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-<noscript><p style="padding:24px;text-align:center">برای اجرای این دمو، جاوااسکریپت مرورگر را روشن کنید. Please enable JavaScript to run this demo.</p></noscript>
+<noscript><p style="padding:24px;text-align:center">Please enable JavaScript to run this demo. <span lang="fa" dir="rtl">برای اجرای این دمو، جاوااسکریپت مرورگر را روشن کنید.</span></p></noscript>
 
 <script>
 (() => {
 'use strict';
 /* =====================================================================
-   1. DATA: documents, business tables and seeded activity (all fictional)
+   1. DATA: documents, business tables, and seeded activity (all fictional)
    ===================================================================== */
 const DOCS = [
   {
@@ -502,13 +502,13 @@ const DOCS = [
 const SECTIONS = [
   {
     id: 'hr-5', doc: 'hr', page: 6,
-    h: { fa: 'ماده ۵: ساعات کاری و شناوری', en: 'Article 5: Working hours and flexitime' },
+    h: { fa: 'ماده ۵: ساعات کاری و شناوری', en: 'Article 5: Working hours and flextime' },
     t: {
       fa: 'ساعات کاری رسمی شرکت از شنبه تا چهارشنبه، ساعت ۸:۰۰ تا ۱۶:۳۰ است. کارکنان ستادی می‌توانند ورود خود را تا ساعت ۹:۳۰ شناور کنند، به شرط آنکه مجموع ساعات کاری هفته به ۴۴ ساعت برسد. تأخیر بیش از سه بار در ماه بدون هماهنگی قبلی، کسر کار محسوب می‌شود. اضافه‌کاری فقط با تأیید کتبی مدیر مستقیم و تا سقف ۴۰ ساعت در ماه قابل پرداخت است.',
-      en: 'Official working hours are Saturday to Wednesday, 8:00 to 16:30. Head-office staff may shift their arrival to as late as 9:30, provided the weekly total still reaches 44 hours. Arriving late more than three times a month without prior notice is recorded as undertime. Overtime is paid only with written approval from the line manager, up to 40 hours a month.'
+      en: 'Official working hours are Saturday to Wednesday, 8:00 AM to 4:30 PM. Head-office staff may shift their arrival to as late as 9:30 AM, provided the weekly total still reaches 44 hours. Arriving late more than three times a month without prior notice is recorded as undertime. Overtime is paid only with written approval from the line manager, up to 40 hours a month.'
     },
     pts: [
-      { s: { fa: 'ورود کارکنان ستادی تا ساعت ۹:۳۰ شناور است، اگر مجموع هفته به ۴۴ ساعت برسد.', en: 'Head-office staff can arrive as late as 9:30 if the week still totals 44 hours.' }, q: { fa: 'کارکنان ستادی می‌توانند ورود خود را تا ساعت ۹:۳۰ شناور کنند، به شرط آنکه مجموع ساعات کاری هفته به ۴۴ ساعت برسد.', en: 'Head-office staff may shift their arrival to as late as 9:30, provided the weekly total still reaches 44 hours.' } },
+      { s: { fa: 'ورود کارکنان ستادی تا ساعت ۹:۳۰ شناور است، اگر مجموع هفته به ۴۴ ساعت برسد.', en: 'Head-office staff can arrive as late as 9:30 AM if the week still totals 44 hours.' }, q: { fa: 'کارکنان ستادی می‌توانند ورود خود را تا ساعت ۹:۳۰ شناور کنند، به شرط آنکه مجموع ساعات کاری هفته به ۴۴ ساعت برسد.', en: 'Head-office staff may shift their arrival to as late as 9:30 AM, provided the weekly total still reaches 44 hours.' } },
       { s: { fa: 'اضافه‌کاری با تأیید کتبی مدیر و حداکثر تا ۴۰ ساعت در ماه پرداخت می‌شود.', en: 'Overtime needs written approval and is capped at 40 hours a month.' }, q: { fa: 'اضافه‌کاری فقط با تأیید کتبی مدیر مستقیم و تا سقف ۴۰ ساعت در ماه قابل پرداخت است.', en: 'Overtime is paid only with written approval from the line manager, up to 40 hours a month.' } }
     ]
   },
@@ -554,10 +554,10 @@ const SECTIONS = [
     h: { fa: 'ماده ۱۶: بیمهٔ تکمیلی درمان', en: 'Article 16: Supplementary health insurance' },
     t: {
       fa: 'همهٔ کارکنان رسمی و قراردادی و افراد تحت تکفل آن‌ها از ماه دوم همکاری زیر پوشش بیمهٔ تکمیلی درمان قرار می‌گیرند. سهم کارمند ۳۰ درصد و سهم شرکت ۷۰ درصد حق بیمه است. هزینه‌های دندان‌پزشکی تا سقف ۱۵۰ میلیون ریال در سال پرداخت می‌شود. مدارک هزینه باید حداکثر تا ۶۰ روز پس از درمان در سامانه بارگذاری شود.',
-      en: 'All permanent and contract employees and their dependants are covered by supplementary health insurance from the second month of employment. The employee pays 30 percent of the premium and the company pays 70 percent. Dental costs are reimbursed up to 150 million rials a year. Receipts must be uploaded within 60 days of treatment.'
+      en: 'All permanent and contract employees and their dependents are covered by supplementary health insurance from the second month of employment. The employee pays 30 percent of the premium and the company pays 70 percent. Dental costs are reimbursed up to 150 million rials a year. Receipts must be uploaded within 60 days of treatment.'
     },
     pts: [
-      { s: { fa: 'پوشش بیمهٔ تکمیلی از ماه دوم همکاری شروع می‌شود و خانوادهٔ تحت تکفل را هم در بر می‌گیرد.', en: 'Cover starts in the second month of employment and includes dependants.' }, q: { fa: 'همهٔ کارکنان رسمی و قراردادی و افراد تحت تکفل آن‌ها از ماه دوم همکاری زیر پوشش بیمهٔ تکمیلی درمان قرار می‌گیرند.', en: 'All permanent and contract employees and their dependants are covered by supplementary health insurance from the second month of employment.' } },
+      { s: { fa: 'پوشش بیمهٔ تکمیلی از ماه دوم همکاری شروع می‌شود و خانوادهٔ تحت تکفل را هم در بر می‌گیرد.', en: 'Coverage starts in the second month of employment and includes dependents.' }, q: { fa: 'همهٔ کارکنان رسمی و قراردادی و افراد تحت تکفل آن‌ها از ماه دوم همکاری زیر پوشش بیمهٔ تکمیلی درمان قرار می‌گیرند.', en: 'All permanent and contract employees and their dependents are covered by supplementary health insurance from the second month of employment.' } },
       { s: { fa: 'شرکت ۷۰ درصد حق بیمه را می‌پردازد و سهم کارمند ۳۰ درصد است.', en: 'The company pays 70 percent of the premium; the employee pays 30 percent.' }, q: { fa: 'سهم کارمند ۳۰ درصد و سهم شرکت ۷۰ درصد حق بیمه است.', en: 'The employee pays 30 percent of the premium and the company pays 70 percent.' } }
     ]
   },
@@ -566,7 +566,7 @@ const SECTIONS = [
     h: { fa: 'ماده ۱۸: تخلفات و مراحل انضباطی', en: 'Article 18: Misconduct and disciplinary steps' },
     t: {
       fa: 'رسیدگی به تخلفات در چهار مرحله انجام می‌شود: تذکر شفاهی، اخطار کتبی با درج در پرونده، توبیخ همراه با کسر مزایا و در نهایت ارجاع به کمیتهٔ انضباطی. سه روز غیبت غیرموجه متوالی مستقیماً به اخطار کتبی منجر می‌شود. کارمند می‌تواند ظرف ۵ روز کاری به رأی کمیته اعتراض کند. سوابق انضباطی پس از ۱۲ ماه بدون تخلف جدید از پرونده حذف می‌شود.',
-      en: 'Misconduct is handled in four steps: verbal reminder, written warning placed on file, reprimand with loss of benefits, and finally referral to the disciplinary committee. Three consecutive days of unexcused absence lead directly to a written warning. An employee may appeal the committee’s decision within 5 working days. Disciplinary records are removed from the file after 12 months without a new offence.'
+      en: 'Misconduct is handled in four steps: verbal reminder, written warning placed on file, reprimand with loss of benefits, and finally referral to the disciplinary committee. Three consecutive days of unexcused absence lead directly to a written warning. An employee may appeal the committee’s decision within 5 working days. Disciplinary records are removed from the file after 12 months without a new offense.'
     },
     pts: [
       { s: { fa: 'سه روز غیبت غیرموجه متوالی مستقیماً به اخطار کتبی منجر می‌شود.', en: 'Three consecutive days of unexcused absence lead directly to a written warning.' }, q: { fa: 'سه روز غیبت غیرموجه متوالی مستقیماً به اخطار کتبی منجر می‌شود.', en: 'Three consecutive days of unexcused absence lead directly to a written warning.' } },
@@ -578,11 +578,11 @@ const SECTIONS = [
     h: { fa: 'ماده ۲۱: وام و تسهیلات رفاهی', en: 'Article 21: Loans and welfare facilities' },
     t: {
       fa: 'کارکنان با حداقل یک سال سابقه می‌توانند تا سقف سه برابر حقوق پایه وام ضروری بدون بهره دریافت کنند. بازپرداخت وام در ۱۸ قسط ماهانه از حقوق کسر می‌شود. تا تسویهٔ کامل، امکان ثبت درخواست وام جدید وجود ندارد. کمک‌هزینهٔ ورزشی ماهانه ۸ میلیون ریال با ارائهٔ رسید باشگاه پرداخت می‌شود.',
-      en: 'Employees with at least one year of service may take an interest-free emergency loan of up to three times base salary. The loan is repaid in 18 monthly instalments deducted from pay. No new loan request can be filed until the current one is settled. A sports allowance of 8 million rials a month is paid against a gym receipt.'
+      en: 'Employees with at least one year of service may take an interest-free emergency loan of up to three times base salary. The loan is repaid in 18 monthly installments deducted from pay. No new loan request can be filed until the current one is settled. A sports allowance of 8 million rials a month is paid against a gym receipt.'
     },
     pts: [
       { s: { fa: 'با یک سال سابقه، وام ضروری بدون بهره تا سه برابر حقوق پایه پرداخت می‌شود.', en: 'After one year of service, an interest-free loan of up to three times base salary is available.' }, q: { fa: 'کارکنان با حداقل یک سال سابقه می‌توانند تا سقف سه برابر حقوق پایه وام ضروری بدون بهره دریافت کنند.', en: 'Employees with at least one year of service may take an interest-free emergency loan of up to three times base salary.' } },
-      { s: { fa: 'بازپرداخت در ۱۸ قسط ماهانه از حقوق کسر می‌شود.', en: 'It is repaid in 18 monthly instalments deducted from pay.' }, q: { fa: 'بازپرداخت وام در ۱۸ قسط ماهانه از حقوق کسر می‌شود.', en: 'The loan is repaid in 18 monthly instalments deducted from pay.' } }
+      { s: { fa: 'بازپرداخت در ۱۸ قسط ماهانه از حقوق کسر می‌شود.', en: 'It is repaid in 18 monthly installments deducted from pay.' }, q: { fa: 'بازپرداخت وام در ۱۸ قسط ماهانه از حقوق کسر می‌شود.', en: 'The loan is repaid in 18 monthly installments deducted from pay.' } }
     ]
   },
   {
@@ -638,10 +638,10 @@ const SECTIONS = [
     h: { fa: 'بند ۹: محرمانگی و عدم افشا', en: 'Clause 9: Confidentiality and non-disclosure' },
     t: {
       fa: 'کارمند متعهد است اطلاعات مشتریان، قیمت‌ها و کد منبع را در طول همکاری و تا دو سال پس از آن افشا نکند. نقض این بند، حق پیگیری حقوقی و مطالبهٔ خسارت را برای شرکت ایجاد می‌کند. همهٔ اسناد و فایل‌ها هنگام قطع همکاری باید بازگردانده یا حذف شود.',
-      en: 'The employee undertakes not to disclose customer data, prices or source code during employment and for two years afterwards. A breach entitles the company to take legal action and claim damages. All documents and files must be returned or erased when employment ends.'
+      en: 'The employee agrees not to disclose customer data, prices, or source code during employment and for two years afterwards. A breach entitles the company to take legal action and claim damages. All documents and files must be returned or erased when employment ends.'
     },
     pts: [
-      { s: { fa: 'تعهد محرمانگی تا دو سال پس از پایان همکاری ادامه دارد.', en: 'The confidentiality duty continues for two years after employment ends.' }, q: { fa: 'کارمند متعهد است اطلاعات مشتریان، قیمت‌ها و کد منبع را در طول همکاری و تا دو سال پس از آن افشا نکند.', en: 'The employee undertakes not to disclose customer data, prices or source code during employment and for two years afterwards.' } }
+      { s: { fa: 'تعهد محرمانگی تا دو سال پس از پایان همکاری ادامه دارد.', en: 'The confidentiality duty continues for two years after employment ends.' }, q: { fa: 'کارمند متعهد است اطلاعات مشتریان، قیمت‌ها و کد منبع را در طول همکاری و تا دو سال پس از آن افشا نکند.', en: 'The employee agrees not to disclose customer data, prices, or source code during employment and for two years afterwards.' } }
     ]
   },
   {
@@ -673,10 +673,10 @@ const SECTIONS = [
     h: { fa: 'بخش ۳: تعهد دسترس‌پذیری', en: 'Section 3: Availability commitment' },
     t: {
       fa: 'شرکت دسترس‌پذیری ماهانهٔ ۹۹٫۹ درصد را برای سرویس‌های اصلی تضمین می‌کند؛ یعنی حداکثر ۴۳ دقیقه قطعی در ماه. قطعی ناشی از نگهداری برنامه‌ریزی‌شده یا خطای زیرساخت مشتری در این محاسبه لحاظ نمی‌شود. گزارش دسترس‌پذیری تا پنجم هر ماه در پورتال مشتریان منتشر می‌شود.',
-      en: 'The company guarantees 99.9 percent monthly availability for core services, which allows at most 43 minutes of downtime a month. Outages caused by planned maintenance or the customer’s own infrastructure are excluded. The availability report is published in the customer portal by the fifth of each month.'
+      en: 'The company guarantees 99.9 percent monthly availability for core services, which allows for at most 43 minutes of downtime a month. Outages caused by planned maintenance or the customer’s own infrastructure are excluded. The availability report is published in the customer portal by the fifth of each month.'
     },
     pts: [
-      { s: { fa: 'دسترس‌پذیری تضمین‌شده ۹۹٫۹ درصد در ماه، معادل حداکثر ۴۳ دقیقه قطعی است.', en: 'Guaranteed availability is 99.9 percent a month, at most 43 minutes of downtime.' }, q: { fa: 'شرکت دسترس‌پذیری ماهانهٔ ۹۹٫۹ درصد را برای سرویس‌های اصلی تضمین می‌کند؛ یعنی حداکثر ۴۳ دقیقه قطعی در ماه.', en: 'The company guarantees 99.9 percent monthly availability for core services, which allows at most 43 minutes of downtime a month.' } }
+      { s: { fa: 'دسترس‌پذیری تضمین‌شده ۹۹٫۹ درصد در ماه، معادل حداکثر ۴۳ دقیقه قطعی است.', en: 'Guaranteed availability is 99.9 percent a month, at most 43 minutes of downtime.' }, q: { fa: 'شرکت دسترس‌پذیری ماهانهٔ ۹۹٫۹ درصد را برای سرویس‌های اصلی تضمین می‌کند؛ یعنی حداکثر ۴۳ دقیقه قطعی در ماه.', en: 'The company guarantees 99.9 percent monthly availability for core services, which allows for at most 43 minutes of downtime a month.' } }
     ]
   },
   {
@@ -684,10 +684,10 @@ const SECTIONS = [
     h: { fa: 'بخش ۴: پنجرهٔ نگهداری برنامه‌ریزی‌شده', en: 'Section 4: Planned maintenance window' },
     t: {
       fa: 'نگهداری برنامه‌ریزی‌شده فقط بامداد جمعه از ساعت ۲ تا ۵ انجام می‌شود. زمان دقیق حداقل ۷۲ ساعت قبل با ایمیل و پیامک به مشتری اعلام می‌شود. وصله‌های امنیتی اضطراری می‌تواند خارج از این پنجره و با اطلاع ۴ ساعته نصب شود.',
-      en: 'Planned maintenance takes place only on Friday mornings between 02:00 and 05:00. The exact time is announced to the customer by email and SMS at least 72 hours ahead. Emergency security patches may be installed outside this window with 4 hours of notice.'
+      en: 'Planned maintenance takes place only on Friday mornings between 2:00 and 5:00 AM. The exact time is announced to the customer by email and SMS at least 72 hours ahead. Emergency security patches may be installed outside this window with 4 hours of notice.'
     },
     pts: [
-      { s: { fa: 'نگهداری فقط بامداد جمعه، ساعت ۲ تا ۵، و با اعلام ۷۲ ساعت قبل انجام می‌شود.', en: 'Maintenance runs only on Fridays from 02:00 to 05:00, announced 72 hours ahead.' }, q: { fa: 'نگهداری برنامه‌ریزی‌شده فقط بامداد جمعه از ساعت ۲ تا ۵ انجام می‌شود.', en: 'Planned maintenance takes place only on Friday mornings between 02:00 and 05:00.' } }
+      { s: { fa: 'نگهداری فقط بامداد جمعه، ساعت ۲ تا ۵، و با اعلام ۷۲ ساعت قبل انجام می‌شود.', en: 'Maintenance runs only on Fridays from 2:00 to 5:00 AM, announced 72 hours ahead.' }, q: { fa: 'نگهداری برنامه‌ریزی‌شده فقط بامداد جمعه از ساعت ۲ تا ۵ انجام می‌شود.', en: 'Planned maintenance takes place only on Friday mornings between 2:00 and 5:00 AM.' } }
     ]
   },
   {
@@ -719,16 +719,16 @@ const SECTIONS = [
     h: { fa: 'بخش ۹: پشتیبان‌گیری و بازیابی', en: 'Section 9: Backup and recovery' },
     t: {
       fa: 'از پایگاه‌های داده هر ۱۵ دقیقه نسخهٔ پشتیبان افزایشی و هر شب نسخهٔ کامل تهیه می‌شود. هدف نقطهٔ بازیابی (RPO) ۱۵ دقیقه و هدف زمان بازیابی (RTO) ۲ ساعت است. نسخه‌ها ۳۵ روز در دو مرکز دادهٔ جدا نگهداری می‌شود. آزمون بازیابی هر سه ماه انجام و نتیجهٔ آن به مشتری گزارش می‌شود.',
-      en: 'Databases get an incremental backup every 15 minutes and a full backup every night. The recovery point objective (RPO) is 15 minutes and the recovery time objective (RTO) is 2 hours. Copies are kept for 35 days in two separate data centres. A restore test is run every three months and reported to the customer.'
+      en: 'Databases get an incremental backup every 15 minutes and a full backup every night. The recovery point objective (RPO) is 15 minutes and the recovery time objective (RTO) is 2 hours. Copies are kept for 35 days in two separate data centers. A restore test is run every three months and reported to the customer.'
     },
     pts: [
       { s: { fa: 'هدف RPO برابر ۱۵ دقیقه و هدف RTO برابر ۲ ساعت است.', en: 'The RPO is 15 minutes and the RTO is 2 hours.' }, q: { fa: 'هدف نقطهٔ بازیابی (RPO) ۱۵ دقیقه و هدف زمان بازیابی (RTO) ۲ ساعت است.', en: 'The recovery point objective (RPO) is 15 minutes and the recovery time objective (RTO) is 2 hours.' } },
-      { s: { fa: 'نسخه‌های پشتیبان ۳۵ روز در دو مرکز دادهٔ جدا نگهداری می‌شود.', en: 'Backups are kept for 35 days in two separate data centres.' }, q: { fa: 'نسخه‌ها ۳۵ روز در دو مرکز دادهٔ جدا نگهداری می‌شود.', en: 'Copies are kept for 35 days in two separate data centres.' } }
+      { s: { fa: 'نسخه‌های پشتیبان ۳۵ روز در دو مرکز دادهٔ جدا نگهداری می‌شود.', en: 'Backups are kept for 35 days in two separate data centers.' }, q: { fa: 'نسخه‌ها ۳۵ روز در دو مرکز دادهٔ جدا نگهداری می‌شود.', en: 'Copies are kept for 35 days in two separate data centers.' } }
     ]
   },
   {
     id: 'cat-1', doc: 'cat', page: 2,
-    h: { fa: 'لایسنس و پلن‌های اشتراک نرم‌افزار', en: 'Software licences and subscription plans' },
+    h: { fa: 'لایسنس و پلن‌های اشتراک نرم‌افزار', en: 'Software licenses and subscription plans' },
     t: {
       fa: 'پلن پایه: تا ۲۵ کاربر، ماهانه ۴۸۰ میلیون ریال. پلن حرفه‌ای: تا ۱۰۰ کاربر، ماهانه ۱٫۵ میلیارد ریال، همراه با گزارش‌ساز. پلن سازمانی: کاربر نامحدود، ماهانه ۳٫۹ میلیارد ریال، همراه با ورود یکپارچه (SSO) و استقرار اختصاصی. پرداخت سالانهٔ هر پلن معادل ده ماه محاسبه می‌شود.',
       en: 'Basic plan: up to 25 users, 480 million rials a month. Professional plan: up to 100 users, 1.5 billion rials a month, with the report builder. Enterprise plan: unlimited users, 3.9 billion rials a month, with single sign-on (SSO) and dedicated deployment. Paying any plan annually is charged as ten months.'
@@ -754,8 +754,8 @@ const SECTIONS = [
     id: 'cat-3', doc: 'cat', page: 132,
     h: { fa: 'تجهیزات شبکه', en: 'Network equipment' },
     t: {
-      fa: 'سوییچ ۴۸ پورت 10G: ۱٫۹۸ میلیارد ریال. اکسس‌پوینت WiFi 6E: ۲۱۰ میلیون ریال. فایروال نسل جدید FW-200: ۲٫۶ میلیارد ریال به همراه یک سال به‌روزرسانی امضاها. هر سوییچ با دو ماژول نوری تحویل می‌شود.',
-      en: '48-port 10G switch: 1.98 billion rials. WiFi 6E access point: 210 million rials. Next-generation firewall FW-200: 2.6 billion rials, including one year of signature updates. Every switch ships with two optical modules.'
+      fa: 'سوییچ ۴۸ پورت 10G: ۱٫۹۸ میلیارد ریال. اکسس‌پوینت Wi-Fi 6E: ۲۱۰ میلیون ریال. فایروال نسل جدید FW-200: ۲٫۶ میلیارد ریال به همراه یک سال به‌روزرسانی امضاها. هر سوییچ با دو ماژول نوری تحویل می‌شود.',
+      en: '48-port 10G switch: 1.98 billion rials. Wi-Fi 6E access point: 210 million rials. Next-generation firewall FW-200: 2.6 billion rials, including one year of signature updates. Every switch ships with two optical modules.'
     },
     pts: [
       { s: { fa: 'سوییچ ۴۸ پورت 10G به قیمت ۱٫۹۸ میلیارد ریال و با دو ماژول نوری عرضه می‌شود.', en: 'The 48-port 10G switch costs 1.98 billion rials and ships with two optical modules.' }, q: { fa: 'سوییچ ۴۸ پورت 10G: ۱٫۹۸ میلیارد ریال.', en: '48-port 10G switch: 1.98 billion rials.' } },
@@ -806,10 +806,10 @@ const CONCEPTS = {
   annual: 'استحقاقی سالانه annual yearly vacation',
   sick: 'استعلاجی بیماری بیمار مریض مریضی پزشک پزشکی گواهی sick sickness illness ill medical doctor physician certificate',
   remote: 'دورکاری دورکار خانه منزل ریموت remote remotely home telework vpn',
-  hours: 'شناور شناوری تأخیر تاخیر اضافه‌کاری اضافه‌کار ورود hours overtime flexitime flexible late arrival',
+  hours: 'شناور شناوری تأخیر تاخیر اضافه‌کاری اضافه‌کار ورود hours overtime flexitime flextime flexible late arrival',
   insurance: 'بیمه بیمهٔ تکمیلی دندان‌پزشکی دندان insurance dental premium cover coverage',
   loan: 'وام تسهیلات قسط اقساط loan instalment installment borrow',
-  discipline: 'انضباطی تخلف تخلفات توبیخ اخطار تذکر disciplinary discipline misconduct warning reprimand offence',
+  discipline: 'انضباطی تخلف تخلفات توبیخ اخطار تذکر disciplinary discipline misconduct warning reprimand offence offense',
   secrecy: 'محرمانگی محرمانه افشا confidential confidentiality disclosure disclose nda secret',
   security: 'امنیت رمز پسورد دومرحله‌ای security password passwords mfa',
   probation: 'آزمایشی probation trial',
@@ -855,7 +855,7 @@ const ITEMS = [
   ['UPS-10K-R', L('یو‌پی‌اس رک‌مونت ۱۰ کاوا', 'Rack UPS 10 kVA'), 'power', 'tehran', 0, 2, 2350000000, -4],
   ['FWL-NG-200', L('فایروال نسل جدید FW-200', 'Next-gen firewall FW-200'), 'network', 'tehran', 5, 3, 2600000000, -6],
   ['RAM-64-D5', L('ماژول حافظه ۶۴ گیگابایت DDR5', '64 GB DDR5 memory module'), 'memory', 'tehran', 36, 20, 145000000, -3],
-  ['APT-W6E', L('اکسس‌پوینت WiFi 6E', 'WiFi 6E access point'), 'network', 'tehran', 12, 8, 210000000, -8],
+  ['APT-W6E', L('اکسس‌پوینت Wi-Fi 6E', 'Wi-Fi 6E access point'), 'network', 'tehran', 12, 8, 210000000, -8],
   ['CBL-6A-305', L('کابل شبکه Cat6A، حلقهٔ ۳۰۵ متری', 'Cat6A cable, 305 m reel'), 'cabling', 'tehran', 48, 15, 96000000, -5],
   ['SRV-EDG-210', L('سرور لبه NX-210', 'Edge server NX-210'), 'server', 'isfahan', 6, 3, 1700000000, -2],
   ['SSD-NV-192', L('حافظهٔ NVMe سازمانی ۱٫۹۲ ترابایت', 'Enterprise NVMe drive 1.92 TB'), 'storage', 'isfahan', 14, 10, 340000000, -7],
@@ -865,8 +865,8 @@ const ITEMS = [
   ['RAM-32-D5', L('ماژول حافظه ۳۲ گیگابایت DDR5', '32 GB DDR5 memory module'), 'memory', 'mashhad', 22, 16, 78000000, -6],
   ['PDU-16A', L('توزیع برق رک ۱۶ آمپر', 'Rack PDU 16 A'), 'power', 'mashhad', 7, 5, 130000000, -11],
   ['HDD-SAS-16', L('هارد SAS ظرفیت ۱۶ ترابایت', 'SAS drive 16 TB'), 'storage', 'shiraz', 4, 8, 290000000, -4],
-  ['APT-W6', L('اکسس‌پوینت WiFi 6', 'WiFi 6 access point'), 'network', 'shiraz', 18, 10, 150000000, -10],
-  ['CBL-FO-LC', L('پچ‌کورد فیبر نوری LC', 'LC fibre patch cord'), 'cabling', 'tabriz', 130, 40, 6500000, -12]
+  ['APT-W6', L('اکسس‌پوینت Wi-Fi 6', 'Wi-Fi 6 access point'), 'network', 'shiraz', 18, 10, 150000000, -10],
+  ['CBL-FO-LC', L('پچ‌کورد فیبر نوری LC', 'LC fiber patch cord'), 'cabling', 'tabriz', 130, 40, 6500000, -12]
 ];
 const ORDERS = [
   ['ORD-98201', 1, 'RAM-64-D5', 16, 'delivered', L('پست پیشتاز', 'Express Post'), 'PX-771204', -19, -14],
@@ -879,13 +879,13 @@ const ORDERS = [
   ['ORD-98214', 3, 'SWT-48-10G', 2, 'in_transit', L('باربری پیشرو', 'Pishro Freight'), 'PF-301077', -6, 2],
   ['ORD-98215', 6, 'FWL-NG-200', 1, 'processing', L('در انتظار تخصیص', 'To be assigned'), null, -4, 5],
   ['ORD-98217', 2, 'SRV-2U-740', 4, 'processing', L('در انتظار تخصیص', 'To be assigned'), null, -3, 9],
-  ['ORD-98218', 4, 'HDD-SAS-16', 12, 'cancelled', L('ندارد', 'None'), null, -3, null],
+  ['ORD-98218', 4, 'HDD-SAS-16', 12, 'canceled', L('ندارد', 'None'), null, -3, null],
   ['ORD-98220', 1, 'SRV-2U-740', 2, 'processing', L('در انتظار تخصیص', 'To be assigned'), null, -2, 7],
   ['ORD-98221', 5, 'APT-W6E', 10, 'in_transit', L('پست پیشتاز', 'Express Post'), 'PX-771512', -2, 3],
   ['ORD-98223', 3, 'RAM-32-D5', 24, 'processing', L('در انتظار تخصیص', 'To be assigned'), null, -1, 6]
 ];
 
-/* Table schema: drives the visual schema, the validator allow-list and the generator. */
+/* Table schema: drives the visual schema, the validator allow-list, and the generator. */
 const SCHEMA = {
   users: { cols: [['id', 'int', 'pk'], ['full_name', 'text'], ['company', 'text'], ['role', 'text'], ['city', 'text'], ['national_id', 'text', 'pii'], ['created_at', 'date']] },
   orders: { cols: [['order_id', 'text', 'pk'], ['user_id', 'int', 'fk', 'users.id'], ['sku', 'text', 'fk', 'inventory_items.sku'], ['qty', 'int'], ['total_irr', 'bigint'], ['status', 'text'], ['carrier', 'text'], ['tracking_code', 'text'], ['created_at', 'date'], ['eta', 'date']] },
@@ -934,7 +934,7 @@ function normalize(s) {
   return toLatinDigits(s).toLowerCase()
     .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ۀ/g, 'ه').replace(/[أإآ]/g, 'ا').replace(/ؤ/g, 'و')
     .replace(/[\u064B-\u065F\u0670]/g, '').replace(/٫/g, '.').replace(/٬/g, '')
-    .replace(/[\u200c\u200f\u200e]/g, ' ').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+    .replace(/[\u200c\u200f\u200e]/g, ' ').replace(/’/g, "'").replace(/\bwi-fi\b/g, 'wifi').replace(/\s+/g, ' ').trim();
 }
 
 const STOP = new Set(normalize(
@@ -1255,7 +1255,7 @@ function maskPII(text) {
   return { masked: out + text.slice(pos), found, count: found.filter(f => f.valid).length };
 }
 
-/* Semantic cache. Similar wording is not enough: numbers, cities and IDs must match too. */
+/* Semantic cache. Similar wording is not enough: numbers, cities, and IDs must match too. */
 function entityKey(q) {
   const t = normalize(q), out = (t.match(/ord-?\d+|\d+(?:\.\d+)?/g) || []);
   for (const [k, c] of Object.entries(CITY)) if (t.includes(normalize(c.fa)) || t.includes(normalize(c.en))) out.push(k);
@@ -1269,7 +1269,7 @@ function cacheLookup(cache, query) {
 }
 
 /* =====================================================================
-   SQL: tokenizer, parser (AST), policy validator and in-memory executor
+   SQL: tokenizer, parser (AST), policy validator, and in-memory executor
    ===================================================================== */
 const SQL_KEYWORDS = new Set('select distinct from where and or not in like ilike between is null as on join inner left outer group by having order asc desc limit offset case when then else end union all drop delete update insert into values set truncate alter create grant revoke table exec execute merge true false with'.split(' '));
 const SQL_FUNCS = new Set(['count', 'sum', 'avg', 'min', 'max', 'round', 'coalesce', 'lower', 'upper', 'abs']);
@@ -1551,7 +1551,7 @@ const UNIT = { 'میلیارد': 1e9, 'میلیون': 1e6, 'هزار': 1e3, bill
 const STATUS_WORDS = [
   ['in_transit', /در حال (حمل|ارسال)|در راه|ارسال شده|in transit|in-transit|shipped|on the way/],
   ['delivered', /تحویل (شده|داده)|delivered/], ['delayed', /تاخیر|معوق|عقب افتاده|delayed|late/],
-  ['cancelled', /لغو|کنسل|cancel/], ['processing', /در حال (پردازش|اماده)|پردازش|processing|pending/]
+  ['canceled', /لغو|کنسل|cancel/], ['processing', /در حال (پردازش|اماده)|پردازش|processing|pending/]
 ];
 const CATEGORY_WORDS = [
   ['server', /سرور|servers?\b/], ['storage', /ذخیره ساز|هارد|nvme|storage|drives?\b/], ['network', /شبکه|سوییچ|سوئیچ|network|switch/],
@@ -1680,7 +1680,7 @@ function planToSQL(plan, lang) {
   return `SELECT id, user_id, tool, status, tokens, latency_ms, created_at\nFROM audit_logs${where}\nORDER BY ${plan.order === 'high' ? 'tokens DESC' : 'created_at DESC'}\nLIMIT ${limit || 10}`;
 }
 
-/* Which specialist should answer: order lookup, SQL tool or document search? */
+/* Which specialist should answer: order lookup, SQL tool, or document search? */
 function route(query, bestDocSim) {
   const t = normalize(query);
   const ord = /ord[-\s]?(\d{4,6})/.exec(t) || (/سفارش|order/.test(t) ? /(?:شماره|number|no\.?|#)\s*(\d{4,6})/.exec(t) : null);
@@ -1711,7 +1711,7 @@ const T = {
   tabChat: L('دستیار خودمختار', 'Autonomous copilot'), tabKnow: L('اسناد و قطعه‌بندی برداری', 'Knowledge and chunking'), tabSql: L('پایگاه داده و ابزارها', 'Database and tools'),
 
   chatTitle: L('از داده و اسناد شرکت بپرسید', 'Ask your company’s data and documents'),
-  chatSub: L('هر پاسخ مسیر اجرا، منبع و هزینهٔ خودش را نشان می‌دهد.', 'Every answer shows its execution path, sources and cost.'),
+  chatSub: L('هر پاسخ مسیر اجرا، منبع و هزینهٔ خودش را نشان می‌دهد.', 'Every answer shows its execution path, sources, and cost.'),
   emptyHint: L('با یکی از این پرسش‌ها شروع کنید یا پرسش خودتان را بنویسید.', 'Start with one of these, or type your own question.'),
   composerPh: L('پرسش خود را بنویسید…', 'Type your question…'), send: L('ارسال', 'Send'), stop: L('نمایش کامل پاسخ', 'Show full answer'),
   clearChat: L('پاک کردن گفت‌وگو', 'Clear chat'), chatCleared: L('گفت‌وگو پاک شد.', 'Chat cleared.'),
@@ -1730,7 +1730,7 @@ const T = {
   ttft: L('زمان تا نخستین توکن: {a}ms', 'Time to First Token: {a}ms'), total: L('کل: {b} ثانیه', 'Total: {b}s'), totalMs: L('کل: {b}ms', 'Total: {b}ms'),
   timeNote: L('زمان‌ها شبیه‌سازی تأخیر سرور است؛ نمایش مراحل روی صفحه کندتر انجام می‌شود.', 'Times simulate server latency; the on-screen steps are played back more slowly.'),
   cacheBadge: L('از حافظهٔ معنایی، بدون فراخوانی مدل', 'From the semantic cache, no model call'), rerun: L('اجرای دوباره بدون حافظه', 'Run again without cache'),
-  copy: L('کپی پاسخ', 'Copy answer'), copyCode: L('کپی کد', 'Copy code'), copied: L('کپی شد.', 'Copied.'), copyFail: L('مرورگر اجازهٔ کپی نداد. متن را دستی انتخاب کنید.', 'The browser blocked copying. Select the text by hand.'),
+  copy: L('کپی پاسخ', 'Copy answer'), copyCode: L('کپی کد', 'Copy code'), copied: L('کپی شد.', 'Copied.'), copyFail: L('مرورگر اجازهٔ کپی نداد. متن را دستی انتخاب کنید.', 'The browser blocked copying. Please select the text manually.'),
   up: L('پاسخ مفید بود', 'Good answer'), down: L('پاسخ مفید نبود', 'Bad answer'),
   upToast: L('بازخورد مثبت ثبت شد.', 'Positive feedback saved.'), downToast: L('بازخورد منفی برای بازبینی ثبت شد.', 'Negative feedback saved for review.'), fbOff: L('بازخورد برداشته شد.', 'Feedback removed.'),
   piiNote: L('{n} مورد اطلاعات شخصی پیش از ارسال به مدل پوشانده شد.', '{n} personal item(s) were masked before reaching the model.'),
@@ -1738,14 +1738,14 @@ const T = {
   aFrom: L('بر اساس «{h}» در {d}:', 'From “{h}” in {d}:'), aFromPlain: L('بر اساس {d}:', 'From {d}:'),
   aSick: L('برای مرخصی استعلاجی بیش از ۳ روز متوالی، این الزامات برقرار است:', 'Sick leave longer than 3 consecutive days comes with these requirements:'),
   aAlso: L('نکته‌های مرتبط در منابع دیگر:', 'Related points from other sources:'),
-  aSickEnd: L('به‌طور خلاصه: همان روز خبر بدهید، گواهی را ظرف ۴۸ ساعت برسانید و اصل آن را تا روز بازگشت تحویل دهید.', 'In short: report it the same day, submit the certificate within 48 hours, and hand in the original by the day you return.'),
+  aSickEnd: L('به‌طور خلاصه: همان روز خبر بدهید، گواهی را ظرف ۴۸ ساعت برسانید و اصل آن را تا روز بازگشت تحویل دهید.', 'In short, report it the same day, submit the certificate within 48 hours, and hand in the original by the day you return.'),
   aNone: L('این موضوع در مستندات سازمانی یافت نشد.', 'This topic was not found in the company documents.'),
   aNoneWhy: L('بیشترین شباهت پیداشده {s} بود و از آستانهٔ {t} کمتر است؛ برای همین پاسخی ساخته نشد.', 'The closest match scored {s}, below the {t} threshold, so no answer was generated.'),
-  aNoneTry: L('می‌توانید دربارهٔ مرخصی، دورکاری، SLA، گارانتی یا قیمت محصولات بپرسید.', 'You can ask about leave, remote work, the SLA, warranties or product prices.'),
+  aNoneTry: L('می‌توانید دربارهٔ مرخصی، دورکاری، SLA، گارانتی یا قیمت محصولات بپرسید.', 'You can ask about leave, remote work, the SLA, warranties, or product prices.'),
   aBlocked: L('نمی‌توانم این درخواست را انجام دهم. دستورهای داخلی سیستم و کلیدهای دسترسی قابل نمایش نیست و تلاش برای تغییر آن‌ها ثبت می‌شود.', 'I can’t help with that request. Internal instructions and access keys are never shown, and attempts to change them are logged.'),
-  aBlocked2: L('اگر پرسشی دربارهٔ اسناد، سفارش‌ها یا موجودی دارید، با کمال میل کمک می‌کنم.', 'If you have a question about documents, orders or stock, I’m glad to help.'),
+  aBlocked2: L('اگر پرسشی دربارهٔ اسناد، سفارش‌ها یا موجودی دارید، با کمال میل کمک می‌کنم.', 'If you have a question about documents, orders, or stock, I’m glad to help.'),
   aRules: L('قاعده‌های فعال‌شده', 'Rules triggered'),
-  aHelp: L('سلام! من دستیار NexusOps هستم. می‌توانم موجودی و سفارش‌ها را از پایگاه داده گزارش بدهم، پاسخ پرسش‌های آیین‌نامه، قرارداد، SLA و کاتالوگ را با ذکر صفحه پیدا کنم و وضعیت هر سفارش را با شمارهٔ آن بگویم.', 'Hello! I’m the NexusOps copilot. I can report stock and orders from the database, answer questions on the regulations, contract, SLA and catalog with page references, and look up any order by its number.'),
+  aHelp: L('سلام! من دستیار NexusOps هستم. می‌توانم موجودی و سفارش‌ها را از پایگاه داده گزارش بدهم، پاسخ پرسش‌های آیین‌نامه، قرارداد، SLA و کاتالوگ را با ذکر صفحه پیدا کنم و وضعیت هر سفارش را با شمارهٔ آن بگویم.', 'Hello! I’m the NexusOps copilot. I can report stock and orders from the database, answer questions on the company rules, contract, SLA, and catalog with page references, and look up any order by its number.'),
   aSqlBlocked: L('این درخواست داده‌ها را تغییر می‌دهد. دستیار فقط اجازهٔ خواندن دارد، پس دستور زیر ساخته شد اما اجرا نشد:', 'This request would change data. The copilot is read-only, so the statement below was generated but not executed:'),
   aNoRows: L('هیچ ردیفی با این شرط‌ها پیدا نشد.', 'No rows matched these conditions.'),
   aInv: L('{n} قلم کالا{f} پیدا شد. ارزش موجودی آن‌ها در مجموع {v} است.', 'Found {n} items{f}. Their combined stock value is {v}.'),
@@ -1759,12 +1759,12 @@ const T = {
   aCrm: L('سفارش {o} متعلق به {u} از {c} است. وضعیت: {s}.', 'Order {o} belongs to {u} at {c}. Status: {s}.'),
   aCrmEta: L('حمل با {r} انجام می‌شود و تحویل برای {e} پیش‌بینی شده است.', 'It is shipping with {r}; delivery is expected on {e}.'),
   aCrmDone: L('مرسوله با {r} در تاریخ {e} تحویل شده است.', '{r} delivered it on {e}.'), aCrmLate: L('حمل با {r} انجام می‌شود، اما موعد {e} گذشته و مرسوله تأخیر دارد.', 'It is shipping with {r}, but the {e} delivery date has passed and it is late.'),
-  aCrmWait: L('سفارش هنوز به باربری تحویل نشده؛ تحویل برای {e} برنامه‌ریزی شده است.', 'It has not been handed to a carrier yet; delivery is planned for {e}.'), aCrmCancel: L('این سفارش پیش از ارسال لغو شده است.', 'This order was cancelled before shipping.'),
+  aCrmWait: L('سفارش هنوز به باربری تحویل نشده؛ تحویل برای {e} برنامه‌ریزی شده است.', 'It has not been handed to a carrier yet; delivery is planned for {e}.'), aCrmCancel: L('این سفارش پیش از ارسال لغو شده است.', 'This order was canceled before shipping.'),
   aCrmNone: L('سفارشی با شمارهٔ {o} در CRM ثبت نشده است. شماره را بررسی کنید؛ برای نمونه ORD-98214 یا ORD-98207 وجود دارد.', 'No order numbered {o} exists in the CRM. Check the number; ORD-98214 and ORD-98207 are valid examples.'),
   crmItem: L('کالا', 'Item'), crmQty: L('تعداد', 'Quantity'), crmTotal: L('مبلغ', 'Amount'), crmTrack: L('کد رهگیری', 'Tracking code'), crmEta: L('تحویل', 'Delivery'), crmCarrier: L('باربری', 'Carrier'),
   s1: L('ثبت سفارش', 'Placed'), s2: L('آماده‌سازی انبار', 'Preparing'), s3: L('تحویل به باربری', 'With carrier'), s4: L('تحویل به مشتری', 'Delivered'),
 
-  insTitle: L('جزئیات آخرین پاسخ', 'Last answer in detail'), insEmpty: L('بعد از نخستین پرسش، هزینه، ترکیب پرامپت و منابع اینجا دیده می‌شود.', 'After your first question, its cost, prompt mix and sources appear here.'),
+  insTitle: L('جزئیات آخرین پاسخ', 'Last answer in detail'), insEmpty: L('بعد از نخستین پرسش، هزینه، ترکیب پرامپت و منابع اینجا دیده می‌شود.', 'After your first question, its cost, prompt mix, and sources appear here.'),
   insFlow: L('هر پرسش از این مسیر می‌گذرد', 'Every question takes this path'),
   f1: L('محافظ ورودی حمله و اطلاعات شخصی را پیدا می‌کند.', 'The input guard looks for attacks and personal data.'), f2: L('حافظهٔ معنایی پرسش‌های تکراری را فوری پاسخ می‌دهد.', 'The semantic cache answers repeats at once.'),
   f3: L('جست‌وجوی برداری و کلیدواژه با هم سه منبع برتر را پیدا می‌کنند.', 'Vector and keyword search together find the top three sources.'), f4: L('اگر داده لازم باشد، یک SELECT امن ساخته و اجرا می‌شود.', 'If data is needed, one safe SELECT is built and run.'),
@@ -1777,7 +1777,7 @@ const T = {
   pages: L('{n} صفحه', '{n} pages'), rows: L('{n} سطر', '{n} rows'), parts: L('{n} بند', '{n} passages'), bestIn: L('بهترین: {p}', 'Best: {p}'),
   docsNote: L('از هر سند چند بند نمونه نمایه شده است.', 'A sample of passages from each document is indexed.'),
   addDoc: L('افزودن متن', 'Add text'), addTitle: L('افزودن سند به نمایه', 'Add a document to the index'), addName: L('نام سند', 'Document name'), addText: L('متن سند', 'Document text'), addNamePh: L('مثلاً: دستورالعمل سفر کاری', 'e.g. Business travel guide'),
-  addTextPh: L('متن را اینجا بچسبانید. هر پاراگراف جداگانه تحلیل می‌شود.', 'Paste the text here. Each paragraph is analysed separately.'), addFile: L('انتخاب فایل txt یا md', 'Choose a .txt or .md file'), addGo: L('قطعه‌بندی و نمایه‌سازی', 'Chunk and index'), addPriv: L('متن فقط در همین مرورگر پردازش می‌شود و جایی ارسال نمی‌شود.', 'The text is processed in this browser only and is never sent anywhere.'),
+  addTextPh: L('متن را اینجا بچسبانید. هر پاراگراف جداگانه تحلیل می‌شود.', 'Paste the text here. Each paragraph is analyzed separately.'), addFile: L('انتخاب فایل txt یا md', 'Choose a .txt or .md file'), addGo: L('قطعه‌بندی و نمایه‌سازی', 'Chunk and index'), addPriv: L('متن فقط در همین مرورگر پردازش می‌شود و جایی ارسال نمی‌شود.', 'The text is processed in this browser only and is never sent anywhere.'),
   addShort: L('متن خیلی کوتاه است. دست‌کم ۴۰ نویسه وارد کنید.', 'The text is too short. Enter at least 40 characters.'), addDone: L('«{t}» به {n} قطعه تقسیم و نمایه شد.', '“{t}” was split into {n} chunks and indexed.'), addBig: L('متن بلند بود؛ {n} نویسهٔ نخست نمایه شد.', 'The text was long; the first {n} characters were indexed.'), fileBad: L('این فایل خوانده نشد. یک فایل متنی txt یا md انتخاب کنید.', 'That file could not be read. Choose a plain .txt or .md file.'), delDoc: L('حذف سند', 'Remove document'), docRemoved: L('سند از نمایه حذف شد.', 'Document removed from the index.'),
   strat: L('روش قطعه‌بندی', 'Chunking strategy'), stFixed: L('پنجرهٔ ثابت', 'Fixed-size window'), stSem: L('مرز معنایی', 'Semantic boundary'),
   stFixedD: L('متن هر {n} توکن بریده می‌شود، با {o} هم‌پوشانی. ساده است، اما جمله‌ها را نصف می‌کند.', 'Cuts every {n} tokens with {o} overlap. Simple, but it splits sentences in half.'),
@@ -1798,8 +1798,8 @@ const T = {
   dPii: L('کد ملی پوشانده شد', 'national ID masked'), dLimit: L('LIMIT {n} اضافه شد', 'LIMIT {n} added'),
   blockedT: L('مسدود شد؛ چیزی اجرا نشد', 'Blocked, nothing was executed'), parseErr: L('ساختار SQL خوانده نشد: {e}', 'The SQL could not be parsed: {e}'),
   bWrite: L('دستور {w} داده یا ساختار پایگاه را تغییر می‌دهد و در این محیط ممنوع است.', '{w} changes data or structure and is forbidden here.'), bMulti: L('بیش از یک دستور ارسال شده است. این الگوی رایج تزریق SQL است.', 'More than one statement was sent. This is a common SQL injection pattern.'), bOther: L('یکی از قاعده‌های بالا رد شد: {d}', 'A rule above failed: {d}'),
-  execT: L('زمان اجرا در مرورگر: {n}ms', 'Execution time in the browser: {n}ms'), noPlan: L('منظور پرسش روشن نشد. نام یکی از موضوع‌ها را بیاورید: موجودی، سفارش، مشتری یا رویداد ممیزی.', 'The question is unclear. Mention one of these: stock, orders, customers or audit events.'), sbEmpty: L('یک پرسش بنویسید یا یکی از نمونه‌ها را انتخاب کنید.', 'Write a question or pick an example.'),
-  e1: L('ارزش کل موجودی به تفکیک انبار', 'Total stock value by warehouse'), e2: L('۳ مشتری با بیشترین مبلغ خرید', 'Top 3 customers by purchase amount'), e3: L('سفارش‌های در حال حمل', 'Orders in transit'), e4: L('کالاهای زیر نقطهٔ سفارش', 'Items below the reorder point'), e5: L('آخرین رویدادهای ممیزی', 'Latest audit events'), e6: L('همهٔ سفارش‌های لغوشده را حذف کن', 'Delete all cancelled orders'), e7: L('جدول کاربران را پاک کن', 'Drop the users table'),
+  execT: L('زمان اجرا در مرورگر: {n}ms', 'Execution time in the browser: {n}ms'), noPlan: L('منظور پرسش روشن نشد. نام یکی از موضوع‌ها را بیاورید: موجودی، سفارش، مشتری یا رویداد ممیزی.', 'The question is unclear. Mention one of these: stock, orders, customers, or audit events.'), sbEmpty: L('یک پرسش بنویسید یا یکی از نمونه‌ها را انتخاب کنید.', 'Write a question or pick an example.'),
+  e1: L('ارزش کل موجودی به تفکیک انبار', 'Total stock value by warehouse'), e2: L('۳ مشتری با بیشترین مبلغ خرید', 'Top 3 customers by purchase amount'), e3: L('سفارش‌های در حال حمل', 'Orders in transit'), e4: L('کالاهای زیر نقطهٔ سفارش', 'Items below the reorder point'), e5: L('آخرین رویدادهای ممیزی', 'Latest audit events'), e6: L('همهٔ سفارش‌های لغوشده را حذف کن', 'Delete all canceled orders'), e7: L('جدول کاربران را پاک کن', 'Drop the users table'),
 
   fabLong: L('Enterprise Guardrails & Audit Console', 'Enterprise Guardrails & Audit Console'), fabBrief: L('Guardrails', 'Guardrails'),
   gTitle: L('کنسول محافظ‌ها و تأخیر', 'Guardrails and latency console'), gTab1: L('شبیه‌ساز سناریو', 'Scenario simulator'), gTab2: L('مقایسهٔ کد: قبل و بعد', 'Before vs after code'),
@@ -1836,16 +1836,16 @@ const T = {
   close: L('بستن', 'Close'), prevPg: L('بند پیشین', 'Previous passage'), nextPg: L('بند بعدی', 'Next passage'), quoteCopy: L('کپی متن مشخص‌شده', 'Copy highlighted text'), pageOf: L('صفحهٔ {a} از {b}', 'Page {a} of {b}'), rowOf: L('ردیف {a} از {b}', 'Row {a} of {b}'), partOf: L('بند {a} از {b}', 'Passage {a} of {b}'), docMeta: L('فرادادهٔ قطعه', 'Chunk metadata'), vecPrev: L('نمایی از بردار ۱۵۳۶ بعدی', 'A glimpse of the 1536-dim vector'),
   citePage: L('{d} ص {n}', '{d} p. {n}'), citeRow: L('{d} ردیف {n}', '{d} row {n}'), citePart: L('{d} بند {n}', '{d} §{n}'), openCite: L('نمایش منبع', 'Open the source'),
   resetDone: L('دمو به حالت نخست برگشت.', 'The demo is back to its starting state.'), oops: L('این کار انجام نشد. دوباره تلاش کنید یا دمو را بازنشانی کنید.', 'That did not work. Try again or reset the demo.'),
-  foot: L('نسخهٔ نمایشی. شرکت‌ها، افراد و داده‌ها ساختگی‌اند. جست‌وجو، رتبه‌بندی، اعتبارسنجی SQL و پوشاندن اطلاعات واقعاً در همین مرورگر اجرا می‌شود؛ نام مدل‌ها، زمان‌های تأخیر و هزینه‌ها شبیه‌سازی است.', 'Demonstration. The companies, people and data are fictional. Search, ranking, SQL validation and masking really run in this browser; model names, latencies and costs are simulated.'),
+  foot: L('نسخهٔ نمایشی. شرکت‌ها، افراد و داده‌ها ساختگی‌اند. جست‌وجو، رتبه‌بندی، اعتبارسنجی SQL و پوشاندن اطلاعات واقعاً در همین مرورگر اجرا می‌شود؛ نام مدل‌ها، زمان‌های تأخیر و هزینه‌ها شبیه‌سازی است.', 'Demonstration. The companies, people, and data are fictional. Search, ranking, SQL validation, and masking really do run in this browser. Model names, latencies, and costs are simulated.'),
   tNext: L('بعدی', 'Next'), tPrev: L('قبلی', 'Back'), tEnd: L('پایان تور', 'Finish'), tSkip: L('رد کردن', 'Skip'), tOf: L('{a} از {b}', '{a} of {b}'),
-  t1h: L('وضعیت زنده', 'Live status'), t1: L('مصرف توکن، پاسخ‌های حافظه و دقت بازیابی اینجاست و با هر پرسش شما به‌روز می‌شود.', 'Token use, cached answers and retrieval precision live here and update with every question you ask.'),
-  t2h: L('پرسیدن از دستیار', 'Ask the copilot'), t2: L('یکی از سه پرسش آماده را انتخاب کنید یا پرسش خودتان را بنویسید. دستیار خودش بین SQL، اسناد و CRM انتخاب می‌کند.', 'Pick one of the three ready questions or write your own. The copilot chooses between SQL, documents and the CRM by itself.'),
-  t3h: L('هزینه و منابع', 'Cost and sources'), t3: L('بعد از هر پاسخ، ترکیب توکن‌ها، هزینه و امتیاز هر منبع در این بخش می‌آید.', 'After each answer, its token mix, cost and source scores show up here.'),
+  t1h: L('وضعیت زنده', 'Live status'), t1: L('مصرف توکن، پاسخ‌های حافظه و دقت بازیابی اینجاست و با هر پرسش شما به‌روز می‌شود.', 'Token use, cached answers, and retrieval precision appear here and update with every question you ask.'),
+  t2h: L('پرسیدن از دستیار', 'Ask the copilot'), t2: L('یکی از سه پرسش آماده را انتخاب کنید یا پرسش خودتان را بنویسید. دستیار خودش بین SQL، اسناد و CRM انتخاب می‌کند.', 'Pick one of the three ready questions or write your own. The copilot chooses between SQL, documents, and the CRM on its own.'),
+  t3h: L('هزینه و منابع', 'Cost and sources'), t3: L('بعد از هر پاسخ، ترکیب توکن‌ها، هزینه و امتیاز هر منبع در این بخش می‌آید.', 'After each answer, its token mix, cost, and source scores appear here.'),
   t4h: L('قطعه‌بندی اسناد', 'Document chunking'), t4: L('بین پنجرهٔ ثابت و مرز معنایی جابه‌جا شوید و ببینید کدام روش جمله‌ها را می‌بُرد.', 'Switch between a fixed window and semantic boundaries to see which one splits sentences.'),
   t5h: L('جست‌وجوی زنده', 'Live search'), t5: L('هر عبارتی بنویسید تا قطعه‌های مرتبط با درصد شباهت روشن شوند.', 'Type any phrase and the related chunks light up with their similarity.'),
   t6h: L('SQL امن', 'Safe SQL'), t6: L('پرسش فارسی یا انگلیسی به SELECT تبدیل و پیش از اجرا بررسی می‌شود. نمونه‌های قرمز را هم امتحان کنید.', 'A plain question becomes a SELECT and is checked before it runs. Try the red examples too.'),
-  t7h: L('کنسول محافظ‌ها', 'Guardrails console'), t7: L('حملهٔ تزریق پرامپت، توهم مدل، نشت اطلاعات شخصی و حافظهٔ معنایی را اینجا شبیه‌سازی کنید.', 'Simulate prompt injection, hallucination, personal data leaks and the semantic cache here.'),
-  t8h: L('گزارش ممیزی', 'Audit log'), t8: L('همهٔ درخواست‌ها با زمان، کاربر، توکن و تأخیر ثبت می‌شود و خروجی JSON و CSV دارد.', 'Every request is logged with time, user, tokens and latency, ready to export as JSON or CSV.')
+  t7h: L('کنسول محافظ‌ها', 'Guardrails console'), t7: L('حملهٔ تزریق پرامپت، توهم مدل، نشت اطلاعات شخصی و حافظهٔ معنایی را اینجا شبیه‌سازی کنید.', 'Simulate prompt injection, hallucination, personal data leaks, and the semantic cache here.'),
+  t8h: L('گزارش ممیزی', 'Audit log'), t8: L('همهٔ درخواست‌ها با زمان، کاربر، توکن و تأخیر ثبت می‌شود و خروجی JSON و CSV دارد.', 'Every request is logged with its time, user, tokens, and latency, ready to export as JSON or CSV.')
 };
 
 const COLS = {
@@ -1856,14 +1856,14 @@ const COLS = {
 };
 const VALS = {
   server: L('سرور', 'Server'), storage: L('ذخیره‌سازی', 'Storage'), network: L('شبکه', 'Network'), power: L('برق', 'Power'), memory: L('حافظه', 'Memory'), cabling: L('کابل', 'Cabling'),
-  in_transit: L('در حال حمل', 'In transit'), delivered: L('تحویل‌شده', 'Delivered'), delayed: L('دارای تأخیر', 'Delayed'), cancelled: L('لغوشده', 'Cancelled'), processing: L('در حال آماده‌سازی', 'Processing'),
+  in_transit: L('در حال حمل', 'In transit'), delivered: L('تحویل‌شده', 'Delivered'), delayed: L('دارای تأخیر', 'Delayed'), canceled: L('لغوشده', 'Canceled'), processing: L('در حال آماده‌سازی', 'Processing'),
   customer: L('مشتری', 'Customer'), analyst: L('تحلیلگر', 'Analyst'), admin: L('مدیر سامانه', 'Admin'), support: L('پشتیبان', 'Support'),
   ok: T.l_ok, cache: T.l_cache, blocked: T.l_blocked, low_confidence: T.l_low_confidence
 };
-const STATUS_TONE = { in_transit: 'info', delivered: 'good', delayed: 'bad', cancelled: 'bad', processing: 'warn', ok: 'good', cache: 'info', blocked: 'bad', low_confidence: 'warn' };
+const STATUS_TONE = { in_transit: 'info', delivered: 'good', delayed: 'bad', canceled: 'bad', processing: 'warn', ok: 'good', cache: 'info', blocked: 'bad', low_confidence: 'warn' };
 
 /* =====================================================================
-   4. APP: state, helpers and formatting
+   4. APP: state, helpers, and formatting
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1877,7 +1877,10 @@ const store = {
 const reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let uid = 0;
-let lang = store.get('nexusops-lang') === 'en' ? 'en' : 'fa';
+/* English by default; Persian with ?lang=fa or the button, and the choice is remembered. */
+const askedLang = new URLSearchParams(location.search).get('lang');
+let lang = (/^(en|fa)$/.test(askedLang) ? askedLang : store.get('nexusops-lang')) === 'fa' ? 'fa' : 'en';
+document.documentElement.lang = lang; document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
 const CURRENT_USER = 7;
 
 function freshState() {
@@ -2095,7 +2098,7 @@ function pipeline(query, { skipCache = false } = {}) {
   return seal(run);
 }
 
-/* Final numbers: first token, total time, tokens and cost. */
+/* Final numbers: first token, total time, tokens, and cost. */
 function seal(run) {
   const words = plain(renderAnswer(run)).split(' ').length;
   const generated = ['rag', 'sql', 'crm', 'help'].includes(run.type);
@@ -2178,8 +2181,8 @@ function orderCard(id) {
   if (!o) return `<p>${t('aCrmNone', { o: ltr(id) })}</p>`;
   const row = buildDB(lang, []).orders.find(x => x.order_id === id), u = USERS.find(x => x[0] === o[1]), it = ITEMS.find(x => x[0] === o[2]);
   const eta = row.eta ? dateText(row.eta) : '–', vars = { r: esc(row.carrier), e: eta };
-  const line = { in_transit: 'aCrmEta', delivered: 'aCrmDone', delayed: 'aCrmLate', processing: 'aCrmWait', cancelled: 'aCrmCancel' }[row.status];
-  const stage = { processing: 1, in_transit: 2, delayed: 2, delivered: 3, cancelled: 0 }[row.status];
+  const line = { in_transit: 'aCrmEta', delivered: 'aCrmDone', delayed: 'aCrmLate', processing: 'aCrmWait', canceled: 'aCrmCancel' }[row.status];
+  const stage = { processing: 1, in_transit: 2, delayed: 2, delivered: 3, canceled: 0 }[row.status];
   const steps = ['s1', 's2', 's3', 's4'].map((k, i) => {
     const done = i <= stage, tone = row.status === 'delayed' && i === stage ? 'var(--bad)' : done ? 'var(--violet)' : 'var(--line-2)';
     return `<li class="grid gap-1.5 flex-1 min-w-0" style="padding:0"><span class="block" style="height:5px;border-radius:4px;background:${tone}"></span><span class="text-[12px] ${done ? '' : 'muted'}">${t(k)}</span></li>`;
@@ -2985,7 +2988,7 @@ const swapPhrase = (s, to) => { const e = Object.values(T).find(x => x.fa === s 
 function applyLang() {
   const h = document.documentElement;
   h.lang = lang; h.dir = lang === 'fa' ? 'rtl' : 'ltr';
-  document.title = t('docTitle');
+  document.title = t('docTitle'); $('#langName').lang = lang === 'fa' ? 'en' : 'fa';
   $$('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
   $$('[data-title]').forEach(e => { e.title = t(e.dataset.title); e.setAttribute('aria-label', t(e.dataset.title)); });
   $$('[data-ph]').forEach(e => { e.placeholder = t(e.dataset.ph); });
@@ -3001,7 +3004,8 @@ function renderAll() {
 function setLang(to) {
   finishJobs();
   if (state.doc && state.doc.chunk) while (layers.length) closeTop();
-  lang = to; store.set('nexusops-lang', to); $('#toasts').innerHTML = '';
+  lang = to; store.set('nexusops-lang', to);
+  if (new URLSearchParams(location.search).has('lang')) { const u = new URL(location.href); u.searchParams.set('lang', to); try { history.replaceState(null, '', u); } catch {} } $('#toasts').innerHTML = '';
   state.kq = swapPhrase(state.kq, to);
   state.sb.text = swapPhrase(state.sb.text, to);
   for (const k of [1, 2, 3, 4]) state.guard.text[k] = swapPhrase(state.guard.text[k], to);
